@@ -14,6 +14,12 @@ export const routes: Routes = [
     canMatch: [canMatchAuthGuard],
     canActivate: [authGuard]
   },
+  {
+    path: 'products/create',
+    loadComponent: () => import('./features/products/product-create/product-create').then(m => m.ProductCreate),
+    canMatch: [canMatchAuthGuard],
+    canActivate: [authGuard]
+  },
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: '**', redirectTo: 'dashboard' }
 ];
