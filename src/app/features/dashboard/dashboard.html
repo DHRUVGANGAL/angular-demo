@@ -1,15 +1,39 @@
 <section class="dashboard-container">
   <div class="dashboard-header">
-    <h1>Welcome to IOMS Dashboard</h1>
-    <p class="subtitle">You have successfully authenticated into the system.</p>
+    <div class="header-text">
+      <h1>Welcome to IOMS Dashboard</h1>
+      <p class="subtitle">Overview of your inventory, active orders, and customers.</p>
+    </div>
   </div>
 
+  @if (errorMessage()) {
+  <div class="alert alert-error" role="alert">
+    <span class="alert-icon">✕</span>
+    {{ errorMessage() }}
+    <button class="retry-btn" (click)="fetchStats()">Retry</button>
+  </div>
+  }
+
+  @if (isLoading()) {
+  <div class="loading-state">
+    <span class="spinner"></span>
+    <p>Loading summary statistics…</p>
+  </div>
+  } @else if (stats()) {
   <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-icon">👥</span>
+      <div class="stat-info">
+        <h3>Total Customers</h3>
+        <p class="stat-value">{{ stats()?.total_customers | number }}</p>
+      </div>
+    </div>
+
     <div class="stat-card">
       <span class="stat-icon">📦</span>
       <div class="stat-info">
         <h3>Total Products</h3>
-        <p class="stat-value">1,248</p>
+        <p class="stat-value">{{ stats()?.total_products | number }}</p>
       </div>
     </div>
 
@@ -17,15 +41,22 @@
       <span class="stat-icon">📑</span>
       <div class="stat-info">
         <h3>Active Orders</h3>
-        <p class="stat-value">84</p>
+        <p class="stat-value">{{ stats()?.total_active_orders | number }}</p>
       </div>
     </div>
+  </div>
+  }
 
-    <div class="stat-card">
-      <span class="stat-icon">👥</span>
-      <div class="stat-info">
-        <h3>Total Customers</h3>
-        <p class="stat-value">312</p>
+  <div class="actions-section">
+    <h2 class="section-title">Quick Actions</h2>
+    <div class="actions-grid">
+      <div class="action-card" routerLink="/customers/create" id="action-create-customer">
+        <div class="action-icon">+</div>
+        <div class="action-details">
+          <h3>Create new customer</h3>
+          <p>Add a new customer account to your database</p>
+        </div>
+        <span class="action-arrow">→</span>
       </div>
     </div>
   </div>

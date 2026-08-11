@@ -5,19 +5,19 @@
     </a>
     <ul class="navbar-links">
       @if (authService.isAuthenticated()) {
-        <li>
-          <a class="nav-link" routerLink="/dashboard" id="nav-dashboard">Dashboard</a>
-        </li>
-        <li>
-          <button class="nav-link nav-login logout-btn" (click)="onLogout()" id="nav-logout">Logout</button>
-        </li>
+      <li>
+        <!-- <a class="nav-link" routerLink="/dashboard" id="nav-dashboard">Dashboard</a> -->
+      </li>
+      <li>
+        <button class="nav-link nav-login logout-btn" (click)="onLogout()" id="nav-logout">Logout</button>
+      </li>
       } @else {
-        <li>
-          <a class="nav-link" routerLink="/signup" id="nav-signup">Sign Up</a>
-        </li>
-        <li>
-          <a class="nav-link nav-login" routerLink="/login" id="nav-login">Login</a>
-        </li>
+      <li>
+        <a class="nav-link" routerLink="/signup" id="nav-signup">Sign Up</a>
+      </li>
+      <li>
+        <a class="nav-link nav-login" routerLink="/login" id="nav-login">Login</a>
+      </li>
       }
     </ul>
   </div>

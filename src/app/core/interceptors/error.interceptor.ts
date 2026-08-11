@@ -1,20 +1,19 @@
 import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { ApiError } from '../models/api-error.model';
 import { ConflictError, ValidationError, ValidationErrorDetail } from '../models/auth.models';
+import { AuthService } from '../services/auth.service';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
-  const router = inject(Router);
+  const authService = inject(AuthService);
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
       const apiError = buildApiError(err);
 
       if (err.status === 401) {
-        localStorage.removeItem('token');
-        router.navigate(['/login']);
+        authService.logout();
       }
 
       console.error(`[ErrorInterceptor] ${apiError.status} – ${apiError.message}`, apiError.raw);

@@ -1,0 +1,79 @@
+<section class="customer-create-page">
+  <div class="form-container">
+
+    <div class="page-header">
+      <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+      <h1 class="page-title">Create New Customer</h1>
+      <p class="page-subtitle">Add a new customer account to your organization.</p>
+    </div>
+
+    <div class="form-card">
+
+      @if (successMessage()) {
+      <div class="alert alert-success" role="alert">
+        <span class="alert-icon">✓</span>
+        {{ successMessage() }}
+      </div>
+      }
+
+      @if (serverError()) {
+      <div class="alert alert-error" role="alert">
+        <span class="alert-icon">✕</span>
+        {{ serverError() }}
+      </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate autocomplete="off">
+
+        <div class="form-group" [class.has-error]="f['name'].invalid && f['name'].touched">
+          <label class="form-label" for="customer_name">Full Name *</label>
+          <input id="customer_name" type="text" class="form-control" formControlName="name" placeholder="John Doe"
+            autocomplete="name" />
+          @if (f['name'].touched && f['name'].errors?.['required']) {
+          <span class="field-error">Customer name is required.</span>
+          }
+          @if (f['name'].touched && f['name'].errors?.['maxlength']) {
+          <span class="field-error">Max 255 characters allowed.</span>
+          }
+        </div>
+
+        <div class="form-group" [class.has-error]="f['email'].invalid && f['email'].touched">
+          <label class="form-label" for="customer_email">Email Address *</label>
+          <input id="customer_email" type="email" class="form-control" formControlName="email"
+            placeholder="john.doe@example.com" autocomplete="email" />
+          @if (f['email'].touched && f['email'].errors?.['required']) {
+          <span class="field-error">Email address is required.</span>
+          }
+          @if (f['email'].touched && f['email'].errors?.['email']) {
+          <span class="field-error">Please enter a valid email address.</span>
+          }
+        </div>
+
+        <div class="form-group" [class.has-error]="f['phone_number'].invalid && f['phone_number'].touched">
+          <label class="form-label" for="customer_phone">Phone Number <span
+              class="optional-tag">(Optional)</span></label>
+          <input id="customer_phone" type="tel" class="form-control" formControlName="phone_number"
+            placeholder="+1234567890" autocomplete="tel" />
+          @if (f['phone_number'].touched && f['phone_number'].errors?.['maxlength']) {
+          <span class="field-error">Phone number must be at most 15 characters.</span>
+          }
+        </div>
+
+        <div class="form-actions">
+          <a routerLink="/dashboard" class="btn-cancel">Cancel</a>
+          <button type="submit" class="btn-submit" id="create-customer-submit-btn" [disabled]="isLoading()">
+            @if (isLoading()) {
+            <span class="spinner"></span>
+            Saving…
+            } @else {
+            Create Customer
+            }
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
