@@ -1,0 +1,121 @@
+<section class="signup-page">
+  <div class="signup-brand">
+    <div class="brand-content">
+      <span class="brand-logo">⬡</span>
+      <h1 class="brand-title">IOMS</h1>
+      <p class="brand-tagline">Inventory &amp; Order<br>Management System</p>
+      <ul class="brand-features">
+        <li>
+          <span class="feature-icon">✦</span>
+          Centralised inventory tracking
+        </li>
+        <li>
+          <span class="feature-icon">✦</span>
+          Real-time order management
+        </li>
+      </ul>
+    </div>
+    <div class="brand-backdrop"></div>
+  </div>
+
+  <div class="signup-form-panel">
+    <div class="form-card">
+
+      <div class="form-header">
+        <h2 class="form-title">Create your account</h2>
+        <p class="form-subtitle">
+          Already have an account?
+          <a routerLink="/login" class="form-link" id="go-to-login">Sign in</a>
+        </p>
+      </div>
+
+      @if (successMessage()) {
+      <div class="alert alert-success" role="alert">
+        <span class="alert-icon">✓</span>
+        {{ successMessage() }}
+      </div>
+      }
+
+      @if (serverError()) {
+      <div class="alert alert-error" role="alert">
+        <span class="alert-icon">✕</span>
+        {{ serverError() }}
+      </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate autocomplete="off">
+
+        <div class="form-row">
+          <div class="form-group" [class.has-error]="f['first_name'].invalid && f['first_name'].touched">
+            <label class="form-label" for="first_name">First name</label>
+            <input id="first_name" type="text" class="form-control" formControlName="first_name" placeholder="Jane"
+              autocomplete="given-name" />
+            @if (f['first_name'].touched && f['first_name'].errors?.['required']) {
+            <span class="field-error">First name is required.</span>
+            }
+            @if (f['first_name'].touched && f['first_name'].errors?.['maxlength']) {
+            <span class="field-error">Max 150 characters.</span>
+            }
+          </div>
+
+          <div class="form-group" [class.has-error]="f['last_name'].invalid && f['last_name'].touched">
+            <label class="form-label" for="last_name">Last name</label>
+            <input id="last_name" type="text" class="form-control" formControlName="last_name" placeholder="Doe"
+              autocomplete="family-name" />
+            @if (f['last_name'].touched && f['last_name'].errors?.['required']) {
+            <span class="field-error">Last name is required.</span>
+            }
+            @if (f['last_name'].touched && f['last_name'].errors?.['maxlength']) {
+            <span class="field-error">Max 150 characters.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group" [class.has-error]="f['email'].invalid && f['email'].touched">
+          <label class="form-label" for="email">Email address</label>
+          <input id="email" type="email" class="form-control" formControlName="email" placeholder="jane.doe@example.com"
+            autocomplete="email" />
+          @if (f['email'].touched && f['email'].errors?.['required']) {
+          <span class="field-error">Email is required.</span>
+          }
+          @if (f['email'].touched && f['email'].errors?.['email']) {
+          <span class="field-error">Please enter a valid email address.</span>
+          }
+        </div>
+
+        <div class="form-group" [class.has-error]="f['password'].invalid && f['password'].touched">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrapper">
+            <input id="password" [type]="showPassword() ? 'text' : 'password'" class="form-control"
+              formControlName="password" placeholder="Min. 8 characters" autocomplete="new-password" />
+            <button type="button" class="toggle-password" (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'" id="toggle-password-btn">
+              {{ showPassword() ? '🙈' : '👁' }}
+            </button>
+          </div>
+          @if (f['password'].touched && f['password'].errors?.['required']) {
+          <span class="field-error">Password is required.</span>
+          }
+          @if (f['password'].touched && f['password'].errors?.['minlength']) {
+          <span class="field-error">Password must be at least 8 characters.</span>
+          }
+          @if (f['password'].touched && f['password'].errors?.['maxlength']) {
+          <span class="field-error">Password must be at most 128 characters.</span>
+          }
+        </div>
+
+        <button type="submit" class="btn-submit" id="signup-submit-btn" [disabled]="isLoading()">
+          @if (isLoading()) {
+          <span class="spinner"></span>
+          Creating account…
+          } @else {
+          Create account
+          }
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+</section>

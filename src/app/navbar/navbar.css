@@ -104,7 +104,6 @@
   transform: translateX(-50%) scaleX(1);
 }
 
-/* Login – pill/button style */
 .nav-login {
   background: linear-gradient(135deg, #6c63ff, #48cfad);
   color: #ffffff !important;
@@ -113,6 +112,9 @@
   border-radius: 50px;
   box-shadow: 0 0 16px rgba(108, 99, 255, 0.4);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .nav-login::after {
@@ -128,4 +130,14 @@
 
 .nav-login:active {
   transform: scale(0.98);
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.3);
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.5);
 }

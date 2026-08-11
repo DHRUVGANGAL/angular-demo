@@ -1,16 +1,24 @@
 <nav class="navbar">
   <div class="navbar-container">
-    <a class="navbar-brand" href="/">
+    <a class="navbar-brand" routerLink="/">
       <span class="brand-name">IOMS</span>
     </a>
-
     <ul class="navbar-links">
-      <li>
-        <a class="nav-link" href="/signup" id="nav-signup">Sign Up</a>
-      </li>
-      <li>
-        <a class="nav-link nav-login" href="/login" id="nav-login">Login</a>
-      </li>
+      @if (authService.isAuthenticated()) {
+        <li>
+          <a class="nav-link" routerLink="/dashboard" id="nav-dashboard">Dashboard</a>
+        </li>
+        <li>
+          <button class="nav-link nav-login logout-btn" (click)="onLogout()" id="nav-logout">Logout</button>
+        </li>
+      } @else {
+        <li>
+          <a class="nav-link" routerLink="/signup" id="nav-signup">Sign Up</a>
+        </li>
+        <li>
+          <a class="nav-link nav-login" routerLink="/login" id="nav-login">Login</a>
+        </li>
+      }
     </ul>
   </div>
 </nav>
