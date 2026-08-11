@@ -1,10 +1,14 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { Store } from '@ngrx/store';
 
-import { StatsService } from '../../core/services/stats.service';
-import { StatsResponse } from '../../core/models/stats.models';
-import { ApiError } from '../../core/models/api-error.model';
+import { loadStats } from '../../core/store/stats/stats.actions';
+import {
+  selectStatsData,
+  selectStatsIsLoading,
+  selectStatsErrorMessage
+} from '../../core/store/stats/stats.selectors';
 
 @Component({
   selector: 'app-dashboard',
@@ -14,29 +18,17 @@ import { ApiError } from '../../core/models/api-error.model';
   styleUrl: './dashboard.css'
 })
 export class Dashboard implements OnInit {
-  stats = signal<StatsResponse | null>(null);
-  isLoading = signal<boolean>(true);
-  errorMessage = signal<string | null>(null);
+  private store = inject(Store);
 
-  constructor(private statsService: StatsService) {}
+  stats = this.store.selectSignal(selectStatsData);
+  isLoading = this.store.selectSignal(selectStatsIsLoading);
+  errorMessage = this.store.selectSignal(selectStatsErrorMessage);
 
   ngOnInit(): void {
     this.fetchStats();
   }
 
   fetchStats(): void {
-    this.isLoading.set(true);
-    this.errorMessage.set(null);
-
-    this.statsService.getDashboardStats().subscribe({
-      next: (data) => {
-        this.stats.set(data);
-        this.isLoading.set(false);
-      },
-      error: (err: ApiError) => {
-        this.errorMessage.set(err.message || 'Failed to load dashboard statistics.');
-        this.isLoading.set(false);
-      }
-    });
+    this.store.dispatch(loadStats());
   }
 }
