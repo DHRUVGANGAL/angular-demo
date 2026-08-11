@@ -1,27 +1,18 @@
-/* ============================================================
-   Navbar – IOMS
-   ============================================================ */
-
-
 :host {
   display: block;
 }
 
-/* ---------- Shell ---------- */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
   width: 100%;
-  background: rgba(10, 12, 28, 0.75);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.35);
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8f0;
+  box-shadow: 0 2px 16px rgba(108, 99, 255, 0.08);
   font-family: 'Inter', system-ui, sans-serif;
 }
 
-/* ---------- Container ---------- */
 .navbar-container {
   display: flex;
   align-items: center;
@@ -32,7 +23,6 @@
   height: 64px;
 }
 
-/* ---------- Brand ---------- */
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -59,7 +49,7 @@
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  background: linear-gradient(135deg, #ffffff 30%, #a29bfe);
+  background: linear-gradient(135deg, #6c63ff 0%, #48cfad 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -67,10 +57,9 @@
 }
 
 .navbar-brand:hover .brand-name {
-  opacity: 0.85;
+  opacity: 0.75;
 }
 
-/* ---------- Nav Links ---------- */
 .navbar-links {
   display: flex;
   align-items: center;
@@ -80,21 +69,19 @@
   padding: 0;
 }
 
-/* Base link */
 .nav-link {
   position: relative;
   display: inline-block;
   padding: 0.45rem 1.15rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
+  color: #4a4a6a;
   text-decoration: none;
   border-radius: 8px;
   letter-spacing: 0.03em;
   transition: color 0.25s ease, background 0.25s ease;
 }
 
-/* Underline slide-in on hover */
 .nav-link::after {
   content: '';
   position: absolute;
@@ -109,8 +96,8 @@
 }
 
 .nav-link:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
+  color: #6c63ff;
+  background: rgba(108, 99, 255, 0.06);
 }
 
 .nav-link:hover::after {
@@ -129,7 +116,7 @@
 }
 
 .nav-login::after {
-  display: none; /* remove underline for pill button */
+  display: none;
 }
 
 .nav-login:hover {
