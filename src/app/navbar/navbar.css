@@ -1,0 +1,144 @@
+/* ============================================================
+   Navbar – IOMS
+   ============================================================ */
+
+
+:host {
+  display: block;
+}
+
+/* ---------- Shell ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(10, 12, 28, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.35);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ---------- Container ---------- */
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+}
+
+/* ---------- Brand ---------- */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  user-select: none;
+}
+
+.brand-icon {
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, #6c63ff, #48cfad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(108, 99, 255, 0.6));
+  transition: filter 0.3s ease;
+}
+
+.navbar-brand:hover .brand-icon {
+  filter: drop-shadow(0 0 14px rgba(108, 99, 255, 0.9));
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #ffffff 30%, #a29bfe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: opacity 0.25s ease;
+}
+
+.navbar-brand:hover .brand-name {
+  opacity: 0.85;
+}
+
+/* ---------- Nav Links ---------- */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base link */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  border-radius: 8px;
+  letter-spacing: 0.03em;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+/* Underline slide-in on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6c63ff, #48cfad);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* Login – pill/button style */
+.nav-login {
+  background: linear-gradient(135deg, #6c63ff, #48cfad);
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 0.45rem 1.35rem;
+  border-radius: 50px;
+  box-shadow: 0 0 16px rgba(108, 99, 255, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-login::after {
+  display: none; /* remove underline for pill button */
+}
+
+.nav-login:hover {
+  background: linear-gradient(135deg, #6c63ff, #48cfad);
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 0 28px rgba(108, 99, 255, 0.65);
+  opacity: 0.92;
+}
+
+.nav-login:active {
+  transform: scale(0.98);
+}
