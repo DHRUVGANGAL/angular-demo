@@ -21,20 +21,22 @@
     </div>
   } @else if (stats()) {
     <div class="stats-grid">
-      <div class="stat-card">
+      <div class="stat-card clickable-card" routerLink="/customers" id="card-total-customers" role="button" tabindex="0">
         <span class="stat-icon">👥</span>
         <div class="stat-info">
           <h3>Total Customers</h3>
           <p class="stat-value">{{ stats()?.total_customers | number }}</p>
         </div>
+        <span class="card-arrow">→</span>
       </div>
 
-      <div class="stat-card">
+      <div class="stat-card clickable-card" routerLink="/products" id="card-total-products" role="button" tabindex="0">
         <span class="stat-icon">📦</span>
         <div class="stat-info">
           <h3>Total Products</h3>
           <p class="stat-value">{{ stats()?.total_products | number }}</p>
         </div>
+        <span class="card-arrow">→</span>
       </div>
 
       <div class="stat-card">

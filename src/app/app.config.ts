@@ -10,6 +10,10 @@ import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { statsReducer } from './core/store/stats/stats.reducer';
 import { StatsEffects } from './core/store/stats/stats.effects';
+import { customerReducer } from './core/store/customer/customer.reducer';
+import { CustomerEffects } from './core/store/customer/customer.effects';
+import { productReducer } from './core/store/product/product.reducer';
+import { ProductEffects } from './core/store/product/product.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,8 +25,12 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([authInterceptor, errorInterceptor])
     ),
 
-    provideStore({ stats: statsReducer }),
-    provideEffects([StatsEffects]),
+    provideStore({
+      stats: statsReducer,
+      customer: customerReducer,
+      product: productReducer
+    }),
+    provideEffects([StatsEffects, CustomerEffects, ProductEffects]),
 
     { provide: API_BASE_URL, useValue: 'http://localhost:8001/api/v1' }
   ]

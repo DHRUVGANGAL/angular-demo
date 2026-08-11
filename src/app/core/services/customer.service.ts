@@ -15,10 +15,18 @@ export class CustomerService {
     @Inject(API_BASE_URL) private baseUrl: string
   ) {}
 
+  getCustomers(): Observable<CustomerListResponse> {
+    return this.http.get<CustomerListResponse>(`${this.baseUrl}/customers`);
+  }
+
   createCustomer(data: CustomerCreateRequest): Observable<CustomerListResponse> {
     return this.http.post<CustomerListResponse>(
       `${this.baseUrl}/customers`,
       data
     );
+  }
+
+  deleteCustomer(customerId: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/customers/${customerId}`);
   }
 }

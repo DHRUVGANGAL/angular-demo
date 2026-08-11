@@ -1,0 +1,128 @@
+<section class="customer-list-container">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-title-group">
+        <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+        <h1>Customers Directory</h1>
+        <p class="subtitle">Manage and view all registered store customers</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" (click)="refresh()" [disabled]="isLoading()" id="btn-refresh-customers">
+          <span class="btn-icon">🔄</span> Refresh
+        </button>
+        <a routerLink="/customers/create" class="btn btn-primary" id="btn-add-customer">
+          <span class="btn-icon">+</span> Create Customer
+        </a>
+      </div>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error" role="alert">
+      <span class="alert-icon">✕</span>
+      <div class="alert-content">
+        <strong>Error loading customers:</strong> {{ errorMessage() }}
+      </div>
+      <button class="retry-btn" (click)="refresh()">Retry</button>
+    </div>
+  }
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        placeholder="Search customers by name, email, or phone..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearchChange($event)"
+        class="search-input"
+        id="input-search-customer"
+      />
+      @if (searchQuery()) {
+        <button class="clear-search" (click)="onSearchChange('')">✕</button>
+      }
+    </div>
+
+    <div class="stats-badge">
+      <span class="badge-label">Total Customers:</span>
+      <span class="badge-value">{{ total() }}</span>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-state">
+      <span class="spinner"></span>
+      <p>Loading customers directory...</p>
+    </div>
+  } @else {
+    @if (filteredCustomers().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">👥</div>
+        <h3>No customers found</h3>
+        @if (searchQuery()) {
+          <p>No results match "{{ searchQuery() }}". Try adjusting your search query.</p>
+          <button class="btn btn-secondary btn-sm" (click)="onSearchChange('')">Clear search filter</button>
+        } @else {
+          <p>You haven't added any store customers yet.</p>
+          <a routerLink="/customers/create" class="btn btn-primary btn-sm">+ Add First Customer</a>
+        }
+      </div>
+    } @else {
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="customer-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Email Address</th>
+                <th>Phone Number</th>
+                <th>Created At</th>
+                <th class="col-actions-header">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (customer of filteredCustomers(); track customer.id) {
+                <tr class="customer-row">
+                  <td class="col-id">#{{ customer.id }}</td>
+                  <td class="col-name">
+                    <div class="customer-profile">
+                      <div class="avatar">{{ customer.name.charAt(0).toUpperCase() }}</div>
+                      <span class="customer-name">{{ customer.name }}</span>
+                    </div>
+                  </td>
+                  <td class="col-email">
+                    <a [href]="'mailto:' + customer.email" class="email-link">{{ customer.email }}</a>
+                  </td>
+                  <td class="col-phone">
+                    @if (customer.phone_number) {
+                      <span class="phone-badge">{{ customer.phone_number }}</span>
+                    } @else {
+                      <span class="na-text">Not provided</span>
+                    }
+                  </td>
+                  <td class="col-date">
+                    {{ customer.created_at | date:'mediumDate' }}
+                  </td>
+                  <td class="col-actions">
+                    <button
+                      class="btn-delete"
+                      (click)="onDeleteCustomer(customer.id, customer.name)"
+                      title="Delete customer"
+                      [id]="'btn-delete-customer-' + customer.id"
+                    >
+                      <span class="delete-icon">🗑️</span> Delete
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          Showing {{ filteredCustomers().length }} of {{ total() }} customers
+        </div>
+      </div>
+    }
+  }
+</section>

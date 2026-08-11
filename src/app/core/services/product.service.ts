@@ -15,10 +15,18 @@ export class ProductService {
     @Inject(API_BASE_URL) private baseUrl: string
   ) {}
 
+  getProducts(): Observable<ProductListResponse> {
+    return this.http.get<ProductListResponse>(`${this.baseUrl}/products`);
+  }
+
   createProduct(data: ProductCreateRequest): Observable<ProductListResponse> {
     return this.http.post<ProductListResponse>(
       `${this.baseUrl}/products`,
       data
     );
+  }
+
+  deleteProduct(productId: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/products/${productId}`);
   }
 }

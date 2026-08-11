@@ -1,0 +1,118 @@
+<section class="product-list-container">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-title-group">
+        <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+        <h1>Products Catalogue</h1>
+        <p class="subtitle">Explore, search, and manage your inventory products</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" (click)="refresh()" [disabled]="isLoading()" id="btn-refresh-products">
+          <span class="btn-icon">🔄</span> Refresh
+        </button>
+        <a routerLink="/products/create" class="btn btn-primary" id="btn-add-product">
+          <span class="btn-icon">+</span> Create Product
+        </a>
+      </div>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+  <div class="alert alert-error" role="alert">
+    <span class="alert-icon">✕</span>
+    <div class="alert-content">
+      <strong>Error loading products:</strong> {{ errorMessage() }}
+    </div>
+    <button class="retry-btn" (click)="refresh()">Retry</button>
+  </div>
+  }
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search products by name or description..." [ngModel]="searchQuery()"
+        (ngModelChange)="onSearchChange($event)" class="search-input" id="input-search-product" />
+      @if (searchQuery()) {
+      <button class="clear-search" (click)="onSearchChange('')">✕</button>
+      }
+    </div>
+
+    <div class="stats-badge">
+      <span class="badge-label">Total Products:</span>
+      <span class="badge-value">{{ total() }}</span>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+  <div class="loading-state">
+    <span class="spinner"></span>
+    <p>Loading products catalogue...</p>
+  </div>
+  } @else {
+  @if (filteredProducts().length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon">📦</div>
+    <h3>No products found</h3>
+    @if (searchQuery()) {
+    <p>No results match "{{ searchQuery() }}". Try adjusting your search keywords.</p>
+    <button class="btn btn-secondary btn-sm" (click)="onSearchChange('')">Clear search filter</button>
+    } @else {
+    <p>Your product catalogue is currently empty.</p>
+    <a routerLink="/products/create" class="btn btn-primary btn-sm">+ Add First Product</a>
+    }
+  </div>
+  } @else {
+  <div class="products-grid">
+    @for (product of filteredProducts(); track product.id) {
+    <div class="product-card" [id]="'product-card-' + product.id">
+      <div class="card-media">
+        @if (product.image) {
+        <img [src]="product.image" [alt]="product.name" class="product-image" (error)="handleImageError($event)" />
+        }
+        <div class="image-fallback">
+          <span class="fallback-icon">📦</span>
+        </div>
+
+        <div class="stock-badge" [ngClass]="{
+                'in-stock': product.stock > 10,
+                'low-stock': product.stock > 0 && product.stock <= 10,
+                'out-stock': product.stock === 0
+              }">
+          @if (product.stock > 10) {
+          In Stock: {{ product.stock }}
+          } @else if (product.stock > 0) {
+          Low Stock: {{ product.stock }}
+          } @else {
+          Out of Stock
+          }
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="title-price-row">
+          <h3 class="product-name" [title]="product.name">{{ product.name }}</h3>
+          <span class="product-price">{{ product.price | number:'1.2-2' }}</span>
+        </div>
+
+        <p class="product-description">
+          {{ product.description || 'No description available for this product.' }}
+        </p>
+
+        <div class="card-meta">
+          <span class="product-id">ID: #{{ product.id }}</span>
+          <span class="product-date">Added {{ product.created_at | date:'shortDate' }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn-delete" (click)="onDeleteProduct(product.id, product.name)"
+          [id]="'btn-delete-product-' + product.id">
+          <span class="delete-icon">🗑️</span> Delete Product
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+  }
+  }
+</section>
