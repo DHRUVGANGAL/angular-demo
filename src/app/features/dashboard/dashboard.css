@@ -94,7 +94,7 @@
 }
 
 .actions-section {
-  margin-top: 2.5rem;
+  margin-top: 4rem;
 }
 
 .section-title {
@@ -106,16 +106,16 @@
 
 .actions-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 2rem;
 }
 
 .action-card {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 2rem;
   background: #ffffff;
-  padding: 1.5rem 1.75rem;
+  padding: 2rem 2.5rem;
   border-radius: 16px;
   border: 1.5px dashed #6c63ff;
   cursor: pointer;

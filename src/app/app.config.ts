@@ -14,6 +14,8 @@ import { customerReducer } from './core/store/customer/customer.reducer';
 import { CustomerEffects } from './core/store/customer/customer.effects';
 import { productReducer } from './core/store/product/product.reducer';
 import { ProductEffects } from './core/store/product/product.effects';
+import { orderReducer } from './core/store/order/order.reducer';
+import { OrderEffects } from './core/store/order/order.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -28,9 +30,10 @@ export const appConfig: ApplicationConfig = {
     provideStore({
       stats: statsReducer,
       customer: customerReducer,
-      product: productReducer
+      product: productReducer,
+      order: orderReducer
     }),
-    provideEffects([StatsEffects, CustomerEffects, ProductEffects]),
+    provideEffects([StatsEffects, CustomerEffects, ProductEffects, OrderEffects]),
 
     { provide: API_BASE_URL, useValue: 'http://localhost:8001/api/v1' }
   ]

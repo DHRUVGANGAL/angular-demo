@@ -1,0 +1,130 @@
+<section class="order-create-container">
+  <div class="page-header">
+    <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+    <h1>Create New Order</h1>
+    <p class="subtitle">Select a customer, set status, and add items to place a new store order.</p>
+  </div>
+
+  @if (serverError()) {
+  <div class="alert alert-error" role="alert">
+    <span class="alert-icon">✕</span>
+    <div class="alert-content">
+      <strong>Error:</strong> {{ serverError() }}
+    </div>
+  </div>
+  }
+
+  @if (successMessage()) {
+  <div class="alert alert-success" role="alert">
+    <span class="alert-icon">✓</span>
+    <div class="alert-content">
+      {{ successMessage() }}
+    </div>
+  </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="order-form">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="customer-select" class="form-label">
+          Customer <span class="optional-tag">(Optional)</span>
+        </label>
+        <select id="customer-select" formControlName="customer" class="form-select">
+          <option [ngValue]="null">-- Select a Customer --</option>
+          @for (c of customers(); track c.id) {
+          <option [value]="c.id">#{{ c.id }} - {{ c.name }} ({{ c.email }})</option>
+          }
+        </select>
+        <p class="form-hint">Associate this order with an existing customer account.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="status-select" class="form-label">Order Status <span class="required">*</span></label>
+        <select id="status-select" formControlName="status" class="form-select">
+          <option value="PENDING">Pending</option>
+          <option value="COMPLETED">Completed</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="items-section">
+      <div class="items-header">
+        <div>
+          <h2>Order Items</h2>
+          <p class="items-subtitle">Select products and quantities for this order.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="addItem()" id="btn-add-order-item">
+          + Add Product Item
+        </button>
+      </div>
+
+      <div formArrayName="items" class="items-list">
+        @for (itemGroup of itemsFormArray.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="item-card" [id]="'item-card-' + i">
+          <div class="item-number">#{{ i + 1 }}</div>
+
+          <div class="item-fields">
+            <div class="form-group flex-2">
+              <label [for]="'product-select-' + i" class="form-label">Product <span class="required">*</span></label>
+              <select [id]="'product-select-' + i" formControlName="product" class="form-select" [ngClass]="{
+                    'is-invalid': itemGroup.get('product')?.touched && itemGroup.get('product')?.invalid
+                  }">
+                <option [ngValue]="null">-- Select a Product --</option>
+                @for (p of products(); track p.id) {
+                <option [value]="p.id" [disabled]="p.stock === 0">
+                  {{ p.name }} — {{ p.price | number:'1.2-2' }} (Stock: {{ p.stock }})
+                </option>
+                }
+              </select>
+              @if (itemGroup.get('product')?.touched && itemGroup.get('product')?.invalid) {
+              <span class="error-msg">Product is required.</span>
+              }
+            </div>
+
+            <div class="form-group flex-1">
+              <label [for]="'quantity-input-' + i" class="form-label">Quantity <span class="required">*</span></label>
+              <input type="number" min="1" [id]="'quantity-input-' + i" formControlName="quantity" class="form-input"
+                [ngClass]="{
+                    'is-invalid': itemGroup.get('quantity')?.touched && itemGroup.get('quantity')?.invalid
+                  }" />
+              @if (itemGroup.get('quantity')?.touched && itemGroup.get('quantity')?.invalid) {
+              <span class="error-msg">Min quantity is 1.</span>
+              }
+            </div>
+
+            <div class="form-group flex-1 subtotal-group">
+              <span class="subtotal-label">Subtotal</span>
+              <span class="subtotal-value">{{ getItemSubtotal(i) | number:'1.2-2' }}</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-remove-item" (click)="removeItem(i)" [disabled]="itemsFormArray.length <= 1"
+            title="Remove item" [id]="'btn-remove-item-' + i">
+            🗑️
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="order-summary-card">
+      <div class="summary-details">
+        <span class="summary-label">Estimated Order Total:</span>
+        <span class="summary-amount">{{ getOrderTotal() | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/dashboard" class="btn btn-cancel">Cancel</a>
+        <button type="submit" class="btn btn-primary btn-submit" [disabled]="isLoading() || form.invalid"
+          id="btn-submit-order">
+          @if (isLoading()) {
+          <span class="spinner-sm"></span> Creating Order...
+          } @else {
+          Place Order ({{ getOrderTotal() | number:'1.2-2' }})
+          }
+        </button>
+      </div>
+    </div>
+  </form>
+</section>

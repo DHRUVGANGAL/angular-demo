@@ -1,0 +1,159 @@
+<section class="order-list-container">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-title-group">
+        <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+        <h1>Orders Management</h1>
+        <p class="subtitle">View, edit, filter, and delete store orders.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" (click)="refresh()" [disabled]="isLoading()" id="btn-refresh-orders">
+          <span class="btn-icon">🔄</span> Refresh
+        </button>
+        <a routerLink="/orders/create" class="btn btn-primary" id="btn-add-order">
+          <span class="btn-icon">+</span> Create Order
+        </a>
+      </div>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error" role="alert">
+      <span class="alert-icon">✕</span>
+      <div class="alert-content">
+        <strong>Error loading orders:</strong> {{ errorMessage() }}
+      </div>
+      <button class="retry-btn" (click)="refresh()">Retry</button>
+    </div>
+  }
+
+  <div class="toolbar">
+    <div class="search-group">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          placeholder="Search by Order ID or Customer name..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearchChange($event)"
+          class="search-input"
+          id="input-search-orders"
+        />
+        @if (searchQuery()) {
+          <button class="clear-search" (click)="onSearchChange('')">✕</button>
+        }
+      </div>
+
+      <select
+        [ngModel]="statusFilter()"
+        (ngModelChange)="onStatusFilterChange($event)"
+        class="status-select"
+        id="select-filter-status"
+      >
+        <option value="ALL">All Statuses</option>
+        <option value="PENDING">Pending</option>
+        <option value="COMPLETED">Completed</option>
+        <option value="CANCELLED">Cancelled</option>
+      </select>
+    </div>
+
+    <div class="stats-badge">
+      <span class="badge-label">Total Orders:</span>
+      <span class="badge-value">{{ total() }}</span>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-state">
+      <span class="spinner"></span>
+      <p>Loading orders list...</p>
+    </div>
+  } @else {
+    @if (filteredOrders().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📑</div>
+        <h3>No orders found</h3>
+        @if (searchQuery() || statusFilter() !== 'ALL') {
+          <p>No results match your current search/filter parameters.</p>
+          <button class="btn btn-secondary btn-sm" (click)="onSearchChange(''); onStatusFilterChange('ALL')">
+            Reset filters
+          </button>
+        } @else {
+          <p>You haven't placed any store orders yet.</p>
+          <a routerLink="/orders/create" class="btn btn-primary btn-sm">+ Create First Order</a>
+        }
+      </div>
+    } @else {
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="order-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Items Count</th>
+                <th>Total Price</th>
+                <th class="col-actions-header">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (order of filteredOrders(); track order.order_id) {
+                <tr class="order-row">
+                  <td class="col-id">
+                    <span class="uuid-badge" [title]="order.order_id">
+                      {{ order.order_id.substring(0, 8) }}…
+                    </span>
+                  </td>
+                  <td class="col-customer">
+                    <div class="customer-info">
+                      <span class="customer-name">{{ getCustomerName(order.customer_id) }}</span>
+                    </div>
+                  </td>
+                  <td class="col-status">
+                    <span class="status-badge" [ngClass]="{
+                      'status-pending': order.status === 'PENDING',
+                      'status-completed': order.status === 'COMPLETED',
+                      'status-cancelled': order.status === 'CANCELLED'
+                    }">
+                      {{ order.status }}
+                    </span>
+                  </td>
+                  <td class="col-items">
+                    <span class="items-count-badge">{{ order.items.length }} items</span>
+                  </td>
+                  <td class="col-price">
+                    <span class="price-value">${{ order.total_price }}</span>
+                  </td>
+                  <td class="col-actions">
+                    <div class="action-buttons">
+                      <button
+                        class="btn-action btn-edit"
+                        (click)="onEditOrder(order.order_id)"
+                        title="Edit order"
+                        [id]="'btn-edit-order-' + order.order_id"
+                      >
+                        <span class="action-icon">✏️</span> Edit
+                      </button>
+                      <button
+                        class="btn-action btn-delete"
+                        (click)="onDeleteOrder(order.order_id)"
+                        title="Delete order"
+                        [id]="'btn-delete-order-' + order.order_id"
+                      >
+                        <span class="action-icon">🗑️</span> Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          Showing {{ filteredOrders().length }} of {{ total() }} orders
+        </div>
+      </div>
+    }
+  }
+</section>
