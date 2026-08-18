@@ -15,6 +15,7 @@ import { ApiError } from '../../../core/models/api-error.model';
 })
 export class ProductCreate {
   form: FormGroup;
+  selectedFile: File | null = null;
   isLoading = signal(false);
   serverError = signal<string | null>(null);
   successMessage = signal<string | null>(null);
@@ -28,13 +29,21 @@ export class ProductCreate {
       name: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(255)]],
       description: ['', [Validators.maxLength(5000)]],
       price: [null, [Validators.required, Validators.min(0.01)]],
-      stock: [0, [Validators.min(0)]],
-      image: ['', [Validators.maxLength(1024)]]
+      stock: [0, [Validators.min(0)]]
     });
   }
 
   get f(): { [key: string]: AbstractControl } {
     return this.form.controls;
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+    } else {
+      this.selectedFile = null;
+    }
   }
 
   onSubmit(): void {
@@ -48,18 +57,19 @@ export class ProductCreate {
     this.successMessage.set(null);
 
     const formValue = this.form.value;
-    const payload = {
-      name: formValue.name,
-      description: formValue.description || '',
-      price: Number(formValue.price),
-      stock: formValue.stock !== null && formValue.stock !== undefined ? Number(formValue.stock) : 0,
-      image: formValue.image || null
-    };
+    const formData = new FormData();
+    formData.append('name', formValue.name);
+    formData.append('description', formValue.description || '');
+    formData.append('price', String(formValue.price));
+    formData.append('stock', String(formValue.stock !== null && formValue.stock !== undefined ? formValue.stock : 0));
+    if (this.selectedFile) {
+      formData.append('image', this.selectedFile, this.selectedFile.name);
+    }
 
-    this.productService.createProduct(payload).subscribe({
+    this.productService.createProduct(formData).subscribe({
       next: (res) => {
         this.isLoading.set(false);
-        this.successMessage.set(`Product "${payload.name}" created successfully!`);
+        this.successMessage.set(`Product "${formValue.name}" created successfully!`);
         setTimeout(() => this.router.navigate(['/dashboard']), 1500);
       },
       error: (err: ApiError) => {

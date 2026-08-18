@@ -19,7 +19,7 @@ export class ProductService {
     return this.http.get<ProductListResponse>(`${this.baseUrl}/products`);
   }
 
-  createProduct(data: ProductCreateRequest): Observable<ProductListResponse> {
+  createProduct(data: FormData | ProductCreateRequest): Observable<ProductListResponse> {
     return this.http.post<ProductListResponse>(
       `${this.baseUrl}/products`,
       data

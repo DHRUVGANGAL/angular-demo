@@ -3,7 +3,6 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
-
 import { routes } from './app.routes';
 import { API_BASE_URL } from './core/tokens/api-url.token';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
@@ -35,6 +34,6 @@ export const appConfig: ApplicationConfig = {
     }),
     provideEffects([StatsEffects, CustomerEffects, ProductEffects, OrderEffects]),
 
-    { provide: API_BASE_URL, useValue: 'http://localhost:8001/api/v1' }
+    { provide: API_BASE_URL, useValue: 'http://localhost:8000/api/v1' }
   ]
 };

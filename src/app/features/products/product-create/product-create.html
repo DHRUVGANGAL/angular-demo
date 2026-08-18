@@ -68,13 +68,10 @@
           }
         </div>
 
-        <div class="form-group" [class.has-error]="f['image'].invalid && f['image'].touched">
-          <label class="form-label" for="product_image">Image URL <span class="optional-tag">(Optional)</span></label>
-          <input id="product_image" type="url" class="form-control" formControlName="image"
-            placeholder="https://example.com/product-image.jpg" />
-          @if (f['image'].touched && f['image'].errors?.['maxlength']) {
-          <span class="field-error">Max 1024 characters allowed.</span>
-          }
+        <div class="form-group">
+          <label class="form-label" for="product_image">Product Image </label>
+          <input id="product_image" type="file" accept="image/*" class="form-control"
+            (change)="onFileSelected($event)" />
         </div>
 
         <div class="form-actions">
