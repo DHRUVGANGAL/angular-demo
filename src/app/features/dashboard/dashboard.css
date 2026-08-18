@@ -37,18 +37,15 @@
   border-radius: 16px;
   border: 1px solid #e8e8f0;
   box-shadow: 0 4px 20px rgba(108, 99, 255, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
   box-shadow: 0 8px 30px rgba(108, 99, 255, 0.12);
 }
 
 .clickable-card {
   cursor: pointer;
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .clickable-card:hover {
@@ -62,11 +59,9 @@
   color: #6c63ff;
   font-weight: 700;
   opacity: 0.6;
-  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .clickable-card:hover .card-arrow {
-  transform: translateX(4px);
   opacity: 1;
 }
 
@@ -119,12 +114,10 @@
   border-radius: 16px;
   border: 1.5px dashed #6c63ff;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-style 0.2s ease;
   user-select: none;
 }
 
 .action-card:hover {
-  transform: translateY(-3px);
   background: #fcfcff;
   border-style: solid;
   box-shadow: 0 10px 32px rgba(108, 99, 255, 0.14);
@@ -163,11 +156,6 @@
   font-size: 1.25rem;
   color: #6c63ff;
   font-weight: 700;
-  transition: transform 0.2s ease;
-}
-
-.action-card:hover .action-arrow {
-  transform: translateX(4px);
 }
 
 .loading-state {
@@ -187,13 +175,6 @@
   border: 3px solid rgba(108, 99, 255, 0.2);
   border-top-color: #6c63ff;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .alert {
@@ -227,7 +208,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s;
 }
 
 .retry-btn:hover {

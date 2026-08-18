@@ -23,11 +23,9 @@
   font-size: 0.9rem;
   text-decoration: none;
   margin-bottom: 0.5rem;
-  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .back-link:hover {
-  transform: translateX(-4px);
   color: #4b44c6;
 }
 
@@ -61,7 +59,6 @@
   text-decoration: none;
   cursor: pointer;
   border: none;
-  transition: all 0.2s ease;
 }
 
 .btn-primary {
@@ -71,7 +68,6 @@
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
   box-shadow: 0 6px 22px rgba(108, 99, 255, 0.4);
 }
 
@@ -85,7 +81,6 @@
 .btn-secondary:hover:not(:disabled) {
   background: #f9fafb;
   border-color: #d1d5db;
-  transform: translateY(-1px);
 }
 
 .btn-secondary:disabled {
@@ -132,7 +127,6 @@
   background: #ffffff;
   font-size: 0.9375rem;
   color: #1a1a2e;
-  transition: all 0.2s ease;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
@@ -227,7 +221,6 @@
 }
 
 .customer-row {
-  transition: background 0.15s ease;
 }
 
 .customer-row:hover {
@@ -320,13 +313,6 @@
   border: 3px solid rgba(108, 99, 255, 0.2);
   border-top-color: #6c63ff;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .empty-state {
@@ -417,7 +403,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .btn-delete:hover {
