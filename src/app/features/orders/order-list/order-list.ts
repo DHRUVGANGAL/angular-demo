@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { Store } from '@ngrx/store';
 
 import { loadOrders, deleteOrder } from '../../../core/store/order/order.actions';
@@ -17,7 +18,7 @@ import { OrderResponse } from '../../../core/models/order.models';
 @Component({
   selector: 'app-order-list',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, MatIconModule],
   templateUrl: './order-list.html',
   styleUrl: './order-list.css'
 })

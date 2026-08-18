@@ -1,13 +1,13 @@
 <section class="order-create-container">
   <div class="page-header">
-    <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+    <a routerLink="/dashboard" class="back-link"><mat-icon>arrow_back</mat-icon> Back to Dashboard</a>
     <h1>Create New Order</h1>
     <p class="subtitle">Select a customer, set status, and add items to place a new store order.</p>
   </div>
 
   @if (serverError()) {
   <div class="alert alert-error" role="alert">
-    <span class="alert-icon">✕</span>
+    <mat-icon class="alert-icon">error_outline</mat-icon>
     <div class="alert-content">
       <strong>Error:</strong> {{ serverError() }}
     </div>
@@ -16,7 +16,7 @@
 
   @if (successMessage()) {
   <div class="alert alert-success" role="alert">
-    <span class="alert-icon">✓</span>
+    <mat-icon class="alert-icon">check_circle</mat-icon>
     <div class="alert-content">
       {{ successMessage() }}
     </div>
@@ -55,7 +55,7 @@
           <p class="items-subtitle">Select products and quantities for this order.</p>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" (click)="addItem()" id="btn-add-order-item">
-          + Add Product Item
+          <mat-icon>add</mat-icon> Add Product Item
         </button>
       </div>
 
@@ -101,7 +101,7 @@
 
           <button type="button" class="btn-remove-item" (click)="removeItem(i)" [disabled]="itemsFormArray.length <= 1"
             title="Remove item" [id]="'btn-remove-item-' + i">
-            🗑️
+            <mat-icon>delete</mat-icon>
           </button>
         </div>
         }

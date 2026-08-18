@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { Store } from '@ngrx/store';
 
 import { loadProducts, deleteProduct } from '../../../core/store/product/product.actions';
@@ -16,7 +17,7 @@ import { Product } from '../../../core/models/product.models';
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, MatIconModule],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css'
 })

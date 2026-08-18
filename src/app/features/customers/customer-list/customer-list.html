@@ -2,16 +2,16 @@
   <div class="page-header">
     <div class="header-content">
       <div class="header-title-group">
-        <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+        <a routerLink="/dashboard" class="back-link"><mat-icon>arrow_back</mat-icon> Back to Dashboard</a>
         <h1>Customers Directory</h1>
         <p class="subtitle">Manage and view all registered store customers</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-secondary" (click)="refresh()" [disabled]="isLoading()" id="btn-refresh-customers">
-          <span class="btn-icon">🔄</span> Refresh
+          <mat-icon class="btn-icon">refresh</mat-icon> Refresh
         </button>
         <a routerLink="/customers/create" class="btn btn-primary" id="btn-add-customer">
-          <span class="btn-icon">+</span> Create Customer
+          <mat-icon class="btn-icon">add</mat-icon> Create Customer
         </a>
       </div>
     </div>
@@ -19,7 +19,7 @@
 
   @if (errorMessage()) {
     <div class="alert alert-error" role="alert">
-      <span class="alert-icon">✕</span>
+      <mat-icon class="alert-icon">error_outline</mat-icon>
       <div class="alert-content">
         <strong>Error loading customers:</strong> {{ errorMessage() }}
       </div>
@@ -29,7 +29,7 @@
 
   <div class="toolbar">
     <div class="search-box">
-      <span class="search-icon">🔍</span>
+      <mat-icon class="search-icon">search</mat-icon>
       <input
         type="text"
         placeholder="Search customers by name, email, or phone..."
@@ -39,7 +39,7 @@
         id="input-search-customer"
       />
       @if (searchQuery()) {
-        <button class="clear-search" (click)="onSearchChange('')">✕</button>
+        <button class="clear-search" (click)="onSearchChange('')"><mat-icon>close</mat-icon></button>
       }
     </div>
 
@@ -57,14 +57,14 @@
   } @else {
     @if (filteredCustomers().length === 0) {
       <div class="empty-state">
-        <div class="empty-icon">👥</div>
+        <mat-icon class="empty-icon">people</mat-icon>
         <h3>No customers found</h3>
         @if (searchQuery()) {
           <p>No results match "{{ searchQuery() }}". Try adjusting your search query.</p>
           <button class="btn btn-secondary btn-sm" (click)="onSearchChange('')">Clear search filter</button>
         } @else {
           <p>You haven't added any store customers yet.</p>
-          <a routerLink="/customers/create" class="btn btn-primary btn-sm">+ Add First Customer</a>
+          <a routerLink="/customers/create" class="btn btn-primary btn-sm"><mat-icon>add</mat-icon> Add First Customer</a>
         }
       </div>
     } @else {
@@ -111,7 +111,7 @@
                       title="Delete customer"
                       [id]="'btn-delete-customer-' + customer.id"
                     >
-                      <span class="delete-icon">🗑️</span> Delete
+                      <mat-icon class="delete-icon">delete</mat-icon> Delete
                     </button>
                   </td>
                 </tr>

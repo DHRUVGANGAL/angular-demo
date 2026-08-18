@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
 
 import { ProductService } from '../../../core/services/product.service';
 import { ApiError } from '../../../core/models/api-error.model';
@@ -9,7 +10,7 @@ import { ApiError } from '../../../core/models/api-error.model';
 @Component({
   selector: 'app-product-create',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, RouterLink],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink, MatIconModule],
   templateUrl: './product-create.html',
   styleUrl: './product-create.css'
 })

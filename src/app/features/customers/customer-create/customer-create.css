@@ -16,12 +16,20 @@
 }
 
 .back-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: #6c63ff;
   text-decoration: none;
   margin-bottom: 0.75rem;
+}
+
+.back-link mat-icon {
+  font-size: 1.1rem;
+  width: 1em;
+  height: 1em;
 }
 
 .back-link:hover {
@@ -161,7 +169,7 @@
   font-weight: 600;
   font-family: inherit;
   color: #ffffff;
-  background: linear-gradient(135deg, #6c63ff, #3b82f6);
+  background: #6c63ff;
   border: none;
   border-radius: 50px;
   cursor: pointer;

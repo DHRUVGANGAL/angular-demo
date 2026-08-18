@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 import { Store } from '@ngrx/store';
 import { take } from 'rxjs';
 
@@ -19,7 +20,7 @@ import { OrderCreateRequest, OrderItemRequest, OrderResponse } from '../../../co
 @Component({
   selector: 'app-order-edit',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, MatIconModule],
   templateUrl: './order-edit.html',
   styleUrl: './order-edit.css'
 })

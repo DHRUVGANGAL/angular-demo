@@ -1,16 +1,16 @@
 <section class="signup-page">
   <div class="signup-brand">
     <div class="brand-content">
-      <span class="brand-logo">⬡</span>
+      <mat-icon class="brand-logo">inventory</mat-icon>
       <h1 class="brand-title">IOMS</h1>
       <p class="brand-tagline">Inventory &amp; Order<br>Management System</p>
       <ul class="brand-features">
         <li>
-          <span class="feature-icon">✦</span>
+          <mat-icon class="feature-icon">check_circle_outline</mat-icon>
           Centralised inventory tracking
         </li>
         <li>
-          <span class="feature-icon">✦</span>
+          <mat-icon class="feature-icon">check_circle_outline</mat-icon>
           Real-time order management
         </li>
       </ul>
@@ -31,14 +31,14 @@
 
       @if (successMessage()) {
       <div class="alert alert-success" role="alert">
-        <span class="alert-icon">✓</span>
+        <mat-icon class="alert-icon">check_circle</mat-icon>
         {{ successMessage() }}
       </div>
       }
 
       @if (serverError()) {
       <div class="alert alert-error" role="alert">
-        <span class="alert-icon">✕</span>
+        <mat-icon class="alert-icon">error_outline</mat-icon>
         {{ serverError() }}
       </div>
       }
@@ -90,7 +90,7 @@
               formControlName="password" placeholder="Min. 8 characters" autocomplete="new-password" />
             <button type="button" class="toggle-password" (click)="togglePassword()"
               [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'" id="toggle-password-btn">
-              {{ showPassword() ? '🙈' : '👁' }}
+              <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
             </button>
           </div>
           @if (f['password'].touched && f['password'].errors?.['required']) {

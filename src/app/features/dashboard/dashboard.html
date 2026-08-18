@@ -8,7 +8,7 @@
 
   @if (errorMessage()) {
     <div class="alert alert-error" role="alert">
-      <span class="alert-icon">✕</span>
+      <mat-icon class="alert-icon">error_outline</mat-icon>
       {{ errorMessage() }}
       <button class="retry-btn" (click)="fetchStats()">Retry</button>
     </div>
@@ -22,30 +22,30 @@
   } @else if (stats()) {
     <div class="stats-grid">
       <div class="stat-card clickable-card" routerLink="/customers" id="card-total-customers" role="button" tabindex="0">
-        <span class="stat-icon">👥</span>
+        <mat-icon class="stat-icon">people</mat-icon>
         <div class="stat-info">
           <h3>Total Customers</h3>
           <p class="stat-value">{{ stats()?.total_customers | number }}</p>
         </div>
-        <span class="card-arrow">→</span>
+        <mat-icon class="card-arrow">arrow_forward</mat-icon>
       </div>
 
       <div class="stat-card clickable-card" routerLink="/products" id="card-total-products" role="button" tabindex="0">
-        <span class="stat-icon">📦</span>
+        <mat-icon class="stat-icon">inventory_2</mat-icon>
         <div class="stat-info">
           <h3>Total Products</h3>
           <p class="stat-value">{{ stats()?.total_products | number }}</p>
         </div>
-        <span class="card-arrow">→</span>
+        <mat-icon class="card-arrow">arrow_forward</mat-icon>
       </div>
 
       <div class="stat-card clickable-card" routerLink="/orders" id="card-total-orders" role="button" tabindex="0">
-        <span class="stat-icon">📑</span>
+        <mat-icon class="stat-icon">receipt_long</mat-icon>
         <div class="stat-info">
           <h3>Active Orders</h3>
           <p class="stat-value">{{ stats()?.total_active_orders | number }}</p>
         </div>
-        <span class="card-arrow">→</span>
+        <mat-icon class="card-arrow">arrow_forward</mat-icon>
       </div>
     </div>
   }
@@ -54,30 +54,36 @@
     <h2 class="section-title">Quick Actions</h2>
     <div class="actions-grid">
       <div class="action-card" routerLink="/customers/create" id="action-create-customer">
-        <div class="action-icon">+</div>
+        <div class="action-icon">
+          <mat-icon>add</mat-icon>
+        </div>
         <div class="action-details">
           <h3>Create new customer</h3>
           <p>Add a new customer account to your database</p>
         </div>
-        <span class="action-arrow">→</span>
+        <mat-icon class="action-arrow">arrow_forward</mat-icon>
       </div>
 
       <div class="action-card" routerLink="/products/create" id="action-create-product">
-        <div class="action-icon">+</div>
+        <div class="action-icon">
+          <mat-icon>add</mat-icon>
+        </div>
         <div class="action-details">
           <h3>Create new product</h3>
           <p>Add a new product item to your catalogue</p>
         </div>
-        <span class="action-arrow">→</span>
+        <mat-icon class="action-arrow">arrow_forward</mat-icon>
       </div>
 
       <div class="action-card" routerLink="/orders/create" id="action-create-order">
-        <div class="action-icon">+</div>
+        <div class="action-icon">
+          <mat-icon>add</mat-icon>
+        </div>
         <div class="action-details">
           <h3>Create new order</h3>
           <p>Place a new store order for customers and products</p>
         </div>
-        <span class="action-arrow">→</span>
+        <mat-icon class="action-arrow">arrow_forward</mat-icon>
       </div>
     </div>
   </div>

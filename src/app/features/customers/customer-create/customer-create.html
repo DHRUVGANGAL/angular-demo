@@ -2,7 +2,7 @@
   <div class="form-container">
 
     <div class="page-header">
-      <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+      <a routerLink="/dashboard" class="back-link"><mat-icon>arrow_back</mat-icon> Back to Dashboard</a>
       <h1 class="page-title">Create New Customer</h1>
       <p class="page-subtitle">Add a new customer account to your organization.</p>
     </div>
@@ -11,14 +11,14 @@
 
       @if (successMessage()) {
       <div class="alert alert-success" role="alert">
-        <span class="alert-icon">✓</span>
+        <mat-icon class="alert-icon">check_circle</mat-icon>
         {{ successMessage() }}
       </div>
       }
 
       @if (serverError()) {
       <div class="alert alert-error" role="alert">
-        <span class="alert-icon">✕</span>
+        <mat-icon class="alert-icon">error_outline</mat-icon>
         {{ serverError() }}
       </div>
       }

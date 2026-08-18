@@ -33,10 +33,7 @@
 
 .brand-icon {
   font-size: 1.6rem;
-  background: linear-gradient(135deg, #6c63ff, #48cfad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #6c63ff;
   filter: drop-shadow(0 0 8px rgba(108, 99, 255, 0.6));
 }
 
@@ -48,10 +45,7 @@
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  background: linear-gradient(135deg, #6c63ff 0%, #48cfad 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #6c63ff;
 }
 
 .navbar-brand:hover .brand-name {
@@ -83,12 +77,12 @@
   content: '';
   position: absolute;
   bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%) scaleX(0);
+  left: 20%;
   width: 60%;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #6c63ff, #48cfad);
+  background: #6c63ff;
+  display: none;
 }
 
 .nav-link:hover {
@@ -97,11 +91,11 @@
 }
 
 .nav-link:hover::after {
-  transform: translateX(-50%) scaleX(1);
+  display: block;
 }
 
 .nav-login {
-  background: linear-gradient(135deg, #6c63ff, #48cfad);
+  background: #6c63ff;
   color: #ffffff !important;
   font-weight: 600;
   padding: 0.45rem 1.35rem;
@@ -117,17 +111,17 @@
 }
 
 .nav-login:hover {
-  background: linear-gradient(135deg, #6c63ff, #48cfad);
+  background: #5a52e0;
   box-shadow: 0 0 28px rgba(108, 99, 255, 0.65);
   opacity: 0.92;
 }
 
 .logout-btn {
-  background: linear-gradient(135deg, #ef4444, #f97316);
+  background: #ef4444;
   box-shadow: 0 0 16px rgba(239, 68, 68, 0.3);
 }
 
 .logout-btn:hover {
-  background: linear-gradient(135deg, #ef4444, #f97316);
+  background: #dc2626;
   box-shadow: 0 0 24px rgba(239, 68, 68, 0.5);
 }

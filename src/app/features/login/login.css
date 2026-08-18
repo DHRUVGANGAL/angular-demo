@@ -10,15 +10,12 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: linear-gradient(145deg, #6c63ff 0%, #3b82f6 50%, #48cfad 100%);
+  background: #6c63ff;
 }
 
 .brand-backdrop {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 80%, rgba(0, 0, 0, 0.18) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -31,8 +28,11 @@
 
 .brand-logo {
   font-size: 3.5rem;
-  display: block;
+  width: 1em;
+  height: 1em;
+  display: inline-block;
   margin-bottom: 0.5rem;
+  color: #ffffff;
   filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.2));
 }
 
@@ -71,7 +71,9 @@
 
 .feature-icon {
   color: #ffd700;
-  font-size: 0.8rem;
+  font-size: 1.1rem;
+  width: 1em;
+  height: 1em;
   flex-shrink: 0;
 }
 
@@ -236,7 +238,7 @@
   font-weight: 600;
   font-family: inherit;
   color: #ffffff;
-  background: linear-gradient(135deg, #6c63ff, #3b82f6);
+  background: #6c63ff;
   border: none;
   border-radius: 50px;
   cursor: pointer;
